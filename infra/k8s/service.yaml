@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: objective-morse-749a371fc2-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: objective-morse-749a371fc2
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

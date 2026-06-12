@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: objective-morse-749a371fc2-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-4a64a2-coll-665057360c084dbebf08f9c68cbccf83/ # e.g. /infallible-naveen-... objective-morse-749a371fc2/
+  scaleTargetRef:
+    name: objective-morse-749a371fc2-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: objective-morse-749a371fc2-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
